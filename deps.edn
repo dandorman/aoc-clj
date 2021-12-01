@@ -1,0 +1,7 @@
+{:deps {aocd/aocd {:mvn/version "0.1.1"}
+        net.cgrand/xforms {:mvn/version "0.19.2"}}
+ :paths ["src" "test"]
+ :aliases
+ {:test
+  {:extra-deps {lambdaisland/kaocha {:mvn/version "1.60.945"}}
+   :main-opts ["-m" "kaocha.runner"]}}}
