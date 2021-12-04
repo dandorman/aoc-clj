@@ -2,6 +2,8 @@
         net.cgrand/xforms {:mvn/version "0.19.2"}}
  :paths ["src" "test"]
  :aliases
- {:test
+ {:clerk
+  {:extra-deps {io.github.nextjournal/clerk {:mvn/version "0.2.214"}}}
+  :test
   {:extra-deps {lambdaisland/kaocha {:mvn/version "1.60.945"}}
    :main-opts ["-m" "kaocha.runner"]}}}
