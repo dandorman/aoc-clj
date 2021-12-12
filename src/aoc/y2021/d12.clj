@@ -24,17 +24,6 @@
    (paths graph step-fn [{:path ["start"] :caves #{}}] []))
   ([graph step-fn active complete]
    (if (seq active)
-     (let [active (mapcat (partial step-fn graph) active)
-           {active false at-end true} (group-by at-end? active)
-           complete (into complete (map :path) at-end)]
-       (recur graph step-fn active complete))
-     complete)))
-
-(defn paths
-  ([graph step-fn]
-   (paths graph step-fn [{:path ["start"] :caves #{}}] []))
-  ([graph step-fn active complete]
-   (if (seq active)
      (let [{active false at-end true} (into {}
                                             (comp
                                               (mapcat (partial step-fn graph))
