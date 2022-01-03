@@ -21,7 +21,7 @@
     :down (update pos :depth + dist)
     :up (update pos :depth - dist)))
 
-(def part-1 (partial move-with move))
+(def part-1 (comp (partial move-with move) parse-input))
 
 (defn aimed-move [pos [dir dist]]
   (case dir
@@ -31,4 +31,4 @@
     :down (update pos :aim + dist)
     :up (update pos :aim - dist)))
 
-(def part-2 (partial move-with aimed-move))
+(def part-2 (comp (partial move-with aimed-move) parse-input))

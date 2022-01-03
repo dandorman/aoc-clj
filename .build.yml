@@ -1,8 +1,6 @@
 image: archlinux
 packages:
   - clojure
-secrets:
-  - 6932b490-28a1-4a87-97fb-bb8d4366812d
 sources:
   - https://git.sr.ht/~dandorman/aoc-clj
 tasks:

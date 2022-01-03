@@ -1,23 +1,11 @@
 (ns aoc.y2021.d03-test
-  (:require [aoc.y2021.d03 :refer [parse-input part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d03 :refer [part-1 part-2]]
             [clojure.test :refer :all]))
 
-(def example-input
-  ["00100"
-   "11110"
-   "10110"
-   "10111"
-   "10101"
-   "01111"
-   "00111"
-   "11100"
-   "10000"
-   "11001"
-   "00010"
-   "01010"])
+(def example-input (u/input 2021 3 "example"))
 
-(def input (parse-input (data/input 2021 3)))
+(def input (u/input 2021 3))
 
 (deftest part-1-test
   (are [out in]

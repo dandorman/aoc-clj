@@ -1,21 +1,11 @@
 (ns aoc.y2021.d10-test
-  (:require [aoc.y2021.d10 :refer [part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d10 :refer [part-1 part-2]]
             [clojure.test :refer [are deftest]]))
 
-(def example-input
-  "[({(<(())[]>[[{[]{<()<>>
-[(()[<>])]({[<{<<[]>>(
-{([(<{}[<>[]}>{[]{[(<()>
-(((({<>}<{<{<>}{[]{[]{}
-[[<[([]))<([[{}[[()]]]
-[{[{({}]{}}([{[{{{}}([]
-{<[[]]>}<{[{[{[]{()[[[]
-[<(<(<(<{}))><([]([]()
-<{([([[(<>()){}]>(<<{{
-<{([{{}}[<[[[<>{}]]]>[]]")
+(def example-input (u/input 2021 10 "example"))
 
-(def input (data/input 2021 10))
+(def input (u/input 2021 10))
 
 (deftest part-1-test
   (are [out in]

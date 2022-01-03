@@ -1,50 +1,13 @@
 (ns aoc.y2021.d12-test
-  (:require [aoc.y2021.d12 :refer [part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d12 :refer [part-1 part-2]]
             [clojure.test :refer [are deftest]]))
 
-(def example-1
-  "start-A
-start-b
-A-c
-A-b
-b-d
-A-end
-b-end")
+(def example-1 (u/input 2021 12 "example1"))
+(def example-2 (u/input 2021 12 "example2"))
+(def example-3 (u/input 2021 12 "example3"))
 
-(def example-2
-  "dc-end
-HN-start
-start-kj
-dc-start
-dc-HN
-LN-dc
-HN-end
-kj-sa
-kj-HN
-kj-dc")
-
-(def example-3
-  "fs-end
-he-DX
-fs-he
-start-DX
-pj-DX
-end-zg
-zg-sl
-zg-pj
-pj-he
-RW-he
-fs-DX
-pj-RW
-zg-RW
-start-pj
-he-WI
-zg-he
-pj-fs
-start-RW")
-
-(def input (data/input 2021 12))
+(def input (u/input 2021 12))
 
 (deftest part-1-test
   (are [out in]

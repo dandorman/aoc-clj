@@ -1,13 +1,11 @@
 (ns aoc.y2021.d21-test
-  (:require [aoc.y2021.d21 :refer [part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d21 :refer [part-1 part-2]]
             [clojure.test :refer [are deftest]]))
 
-(def example-input
-  "Player 1 starting position: 4
-Player 2 starting position: 8")
+(def example-input (u/input 2021 21 "example"))
 
-(def input (data/input 2021 21))
+(def input (u/input 2021 21))
 
 (deftest part-1-test
   (are [out in]

@@ -1,29 +1,11 @@
 (ns aoc.y2021.d14-test
-  (:require [aoc.y2021.d14 :refer [part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d14 :refer [part-1 part-2]]
             [clojure.test :refer [are deftest]]))
 
-(def example-input
-  "NNCB
+(def example-input (u/input 2021 14 "example"))
 
-CH -> B
-HH -> N
-CB -> H
-NH -> C
-HB -> C
-HC -> B
-HN -> C
-NN -> C
-BH -> H
-NC -> B
-NB -> B
-BN -> B
-BB -> N
-BC -> B
-CC -> N
-CN -> C")
-
-(def input (data/input 2021 14))
+(def input (u/input 2021 14))
 
 (deftest part-1-test
   (are [out in]

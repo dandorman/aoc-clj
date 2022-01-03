@@ -1,17 +1,11 @@
 (ns aoc.y2021.d02-test
-  (:require [aoc.y2021.d02 :refer [parse-input part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d02 :refer [part-1 part-2]]
             [clojure.test :refer :all]))
 
-(def example-input
-  [[:forward 5]
-   [:down 5]
-   [:forward 8]
-   [:up 3]
-   [:down 8]
-   [:forward 2]])
+(def example-input (u/input 2021 2 "example"))
 
-(def input (parse-input (data/input 2021 2)))
+(def input (u/input 2021 2))
 
 (deftest part-1-test
   (are [product commands]

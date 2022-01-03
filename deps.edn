@@ -1,11 +1,10 @@
-{:deps {aocd/aocd {:mvn/version "0.1.1"}
-        compojure/compojure {:mvn/version "1.6.2"}
+{:deps {compojure/compojure {:mvn/version "1.6.2"}
         hiccup/hiccup {:mvn/version "1.0.5"}
         net.cgrand/xforms {:mvn/version "0.19.2"}
         org.clojure/core.match {:mvn/version "1.0.0"}
         org.clojure/math.combinatorics {:mvn/version "0.1.6"}
         ring/ring {:mvn/version "1.9.4"}}
- :paths ["src" "test"]
+ :paths ["resources" "src" "test"]
  :aliases
  {:clerk
   {:extra-deps {io.github.nextjournal/clerk {:mvn/version "0.2.214"}}}

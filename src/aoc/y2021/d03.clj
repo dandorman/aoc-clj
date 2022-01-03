@@ -28,7 +28,7 @@
        frequency-vec->binary-str))
 
 (defn part-1 [input]
-  (let [gamma (gamma input)
+  (let [gamma (gamma (parse-input input))
         epsilon (apply str (map {\0 \1 \1 \0} gamma))]
     (* (->int gamma) (->int epsilon))))
 
@@ -58,7 +58,7 @@
 (def whittle-by-rare (partial whittle-by rare))
 
 (defn part-2 [input]
-  (let [[oxygen co2] (common+rare input 0)
+  (let [[oxygen co2] (common+rare (parse-input input) 0)
         oxygen (whittle-by-common oxygen)
         co2 (whittle-by-rare co2)]
     (* (->int oxygen) (->int co2))))

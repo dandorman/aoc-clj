@@ -1,11 +1,11 @@
 (ns aoc.y2021.d06-test
-  (:require [aoc.y2021.d06 :refer [part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d06 :refer [part-1 part-2]]
             [clojure.test :refer [are deftest]]))
 
-(def example-input "3,4,3,1,2")
+(def example-input (u/input 2021 6 "example"))
 
-(def input (data/input 2021 6))
+(def input (u/input 2021 6))
 
 (deftest part-1-test
   (are [out in]

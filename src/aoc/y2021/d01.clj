@@ -7,14 +7,20 @@
        str/split-lines
        (map #(Long/parseLong %))))
 
-(defn part-1 [depths]
+(defn solve [depths]
   (->> depths
        (into []
              (comp (x/partition 2 1)
                    (filter (fn [[a b]] (< a b)))))
        count))
 
-(defn part-2 [depths]
-  (->> depths
+(defn part-1 [input]
+  (->> input
+       parse-input
+       solve))
+
+(defn part-2 [input]
+  (->> input
+       parse-input
        (into [] (x/partition 3 1 (x/reduce +)))
-       part-1))
+       solve))

@@ -63,10 +63,12 @@
 (defn score [{:keys [rows winner]}]
   (* winner (sum-remaining-nums rows)))
 
-(defn part-1 [{:keys [boards numbers]}]
-  (let [[winner] (first (winning-boards boards numbers))]
+(defn part-1 [input]
+  (let [{:keys [boards numbers]} (parse-input input)
+        [winner] (first (winning-boards boards numbers))]
     (score winner)))
 
-(defn part-2 [{:keys [boards numbers]}]
-  (let [[loser] (last (winning-boards boards numbers))]
+(defn part-2 [input]
+  (let [{:keys [boards numbers]} (parse-input input)
+        [loser] (last (winning-boards boards numbers))]
     (score loser)))

@@ -1,6 +1,6 @@
 (ns aoc.y2021.d18-test
-  (:require [aoc.y2021.d18 :refer [add explode explode2 magnitude part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d18 :refer [add explode explode2 magnitude part-1 part-2]]
             [clojure.test :refer [are deftest]]))
 
 (deftest add-test
@@ -50,19 +50,9 @@
     1137 [[[[5 0] [7 4]] [5 5]] [6 6]]
     3488 [[[[8 7] [7 7]] [[8 6] [7 7]]] [[[0 7] [6 6]] [8 7]]]))
 
-(def example-input
-  "[[[0,[5,8]],[[1,7],[9,6]]],[[4,[1,2]],[[1,4],2]]]
-[[[5,[2,8]],4],[5,[[9,9],0]]]
-[6,[[[6,2],[5,6]],[[7,6],[4,7]]]]
-[[[6,[0,7]],[0,9]],[4,[9,[9,0]]]]
-[[[7,[6,4]],[3,[1,3]]],[[[5,5],1],9]]
-[[6,[[7,3],[3,2]]],[[[3,8],[5,7]],4]]
-[[[[5,4],[7,7]],8],[[8,3],8]]
-[[9,3],[[9,9],[6,[4,9]]]]
-[[2,[[7,7],7]],[[5,8],[[9,3],[0,2]]]]
-[[[[5,2],5],[8,[3,7]]],[[5,[7,5]],[4,4]]]")
+(def example-input (u/input 2021 18 "example"))
 
-(def input (data/input 2021 18))
+(def input (u/input 2021 18))
 
 (deftest part-1-test
   (are [mag in]

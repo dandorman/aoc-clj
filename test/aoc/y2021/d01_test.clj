@@ -1,16 +1,18 @@
 (ns aoc.y2021.d01-test
-  (:require [aoc.y2021.d01 :refer [parse-input part-1 part-2]]
-            [aocd.core :as data]
+  (:require [aoc.util :as u]
+            [aoc.y2021.d01 :refer [part-1 part-2]]
             [clojure.test :refer [are deftest]]))
 
-(def input (data/input 2021 1))
+(def example-input (u/input 2021 1 "example"))
+
+(def input (u/input 2021 1))
 
 (deftest part-1-test
   (are [number depths] (= number (part-1 depths))
-       7 [199 200 208 210 200 207 240 269 260 263]
-       1688 (parse-input input)))
+       7 example-input
+       1688 input))
 
 (deftest part-2-test
   (are [number depths] (= number (part-2 depths))
-       5 [199 200 208 210 200 207 240 269 260 263]
-       1728 (parse-input input)))
+       5 example-input
+       1728 input))
