@@ -1,2 +1,3 @@
 #kaocha/v1
-{}
+{:tests [{:id :y2021
+          :ns-patterns ["^aoc\\.y2021\\..*-test$"]}]}

@@ -9,4 +9,4 @@ tasks:
       clojure -P -M:test
   - test: |
       cd aoc-clj
-      clojure -M:test --skip-meta :slow
+      bin/kaocha --skip-meta slow
