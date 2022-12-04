@@ -7,7 +7,9 @@
         ring/ring {:mvn/version "1.9.4"}}
  :paths ["resources" "src" "test"]
  :aliases
- {:clerk
+ {:dev
+  {:extra-deps {hashp/hashp {:mvn/version "0.2.1"}}}
+  :clerk
   {:extra-deps {io.github.nextjournal/clerk {:mvn/version "0.2.214"}}}
   :test
   {:extra-deps {lambdaisland/kaocha {:mvn/version "1.60.945"}}}}}
