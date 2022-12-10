@@ -1,0 +1,18 @@
+(ns aoc.y<%= year %>.d<%= (format "%02d" day) %>-test
+  (:require [aoc.util :as u]
+            [aoc.y2022.d<%= (format "%02d" day) %> :refer [part-1 part-2]]
+            [clojure.test :refer [are deftest]]))
+
+(def example-input (u/input <%= year %> <%= day %> "example"))
+
+(def input (u/input <%= year %> <%= day %>))
+
+(deftest part-1-test
+  (are [input output] (= output (part-1 input))
+                      example-input 0
+                      #_#_input 0))
+
+#_(deftest part-2-test
+    (are [input output] (= output (part-2 input))
+                        example-input 0
+                        input 0))

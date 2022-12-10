@@ -1,0 +1,7 @@
+(ns aoc.y<%= year %>.d<%= day %>
+  (:require
+    [clojure.string :as str]))
+
+(defn part-1 [input])
+
+(defn part-2 [input])
