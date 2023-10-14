@@ -39,7 +39,7 @@
     (recur (cons [a] as) right)
 
     :else
-    (throw (ex-info "nope!" #p {:left left :right right}))))
+    (throw (ex-info "nope!" {:left left :right right}))))
 
 (defn part-1 [input]
   (->> input
