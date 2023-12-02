@@ -1,4 +1,4 @@
-(ns aoc.y<%= year %>.d<%= day %>
+(ns aoc.y<%= year %>.d<%= (format "%02d" day) %>
   (:require
     [clojure.string :as str]))
 
