@@ -32,7 +32,7 @@
 (defn find-part-numbers [schematic]
   (loop [row 0
          col 0
-         digits []
+         digits (StringBuilder.)
          part-number? false
          part-numbers []]
     (cond
@@ -41,13 +41,14 @@
 
       (<= (count (nth schematic row)) col)
       (if part-number?
-        (recur (inc row) 0 [] false (conj part-numbers (Long/parseLong (apply str digits))))
+        (let [part-number (Long/parseLong (str digits))]
+          (recur (inc row) 0 (doto digits (.setLength 0)) false (conj part-numbers part-number)))
         (recur (inc row) 0 digits part-number? part-numbers))
 
       :else
       (let [ch (get-in schematic [row col])]
         (if (contains? numbers ch)
-          (let [digits (conj digits ch)
+          (let [digits (.append digits ch)
                 part-number? (or part-number?
                                  (let [nbrs (symbol-neighbors schematic row col)]
                                    (not (empty? nbrs))))]
@@ -55,10 +56,10 @@
           (if (empty? digits)
             (recur row (inc col) digits false part-numbers)
             (if part-number?
-              (let [part-number (Long/parseLong (apply str digits))
+              (let [part-number (Long/parseLong (str digits))
                     part-numbers (conj part-numbers part-number)]
-                (recur row (inc col) [] false part-numbers))
-              (recur row (inc col) [] false part-numbers))))))))
+                (recur row (inc col) (doto digits (.setLength 0)) false part-numbers))
+              (recur row (inc col) (doto digits (.setLength 0)) false part-numbers))))))))
 
 (defn part-1 [input]
   (let [schematic (parse-input input)
