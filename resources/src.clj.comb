@@ -2,6 +2,14 @@
   (:require
     [clojure.string :as str]))
 
+(defn parse-input [input])
+
 (defn part-1 [input])
 
 (defn part-2 [input])
+
+(comment
+  (require 'hashp.core)
+  (require '[aoc.util :as u])
+  (let [in (u/input <%= year %> <%= day %> "example")]
+    (parse-input in)))
