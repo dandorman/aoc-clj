@@ -35,3 +35,12 @@
           (x/partition 1 2)
           (mapcat identity))
         (str/split-lines input)))
+
+(defn transpose [v]
+  "Transposes a vector.
+
+  Example:
+  ```
+  (transpose [[1 2 3] [4 5 6]])
+  => [[1 4] [2 5] [3 6]]"
+  (into [] (apply (partial map vector) v)))
