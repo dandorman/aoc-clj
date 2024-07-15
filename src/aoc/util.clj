@@ -46,3 +46,25 @@
   => [[1 4] [2 5] [3 6]]"
   [v]
   (into [] (apply (partial map vector) v)))
+
+(defn max-multiple
+  "Helper function for `digits`. Returns the max multiple of 10 to start dividing n by when calculating its digits."
+  [n]
+  (loop [last-divisor 1
+         divisor 1]
+    (if (< n divisor)
+      last-divisor
+      (recur divisor (* 10 divisor)))))
+
+(defn digits
+  "Returns a vector of the digits comprising `n`."
+  [n]
+  {:pre [(nat-int? n)]}
+  (loop [n n
+         digits (transient [])
+         divisor (max-multiple n)]
+    (if (< divisor 1)
+      (persistent! digits)
+      (let [digit (quot n divisor)
+            n' (rem n divisor)]
+        (recur n' (conj! digits digit) (/ divisor 10))))))
