@@ -9,7 +9,7 @@
   ([year day name]
    (slurp (io/resource (format "%4d/%02d/%s" year day name)))))
 
-(defn contiguous-lines [input]
+(defn contiguous-lines
   "Splits a multi-line string comprised of chunks separated by multiple
   line breaks into a vector of vectors of lines.
 
@@ -29,6 +29,7 @@
   [[\"123\" \"456\"]
    [\"789\" \"012\"]]
   ```"
+  [input]
   (into []
         (comp
           (partition-by empty?)
@@ -36,11 +37,12 @@
           (mapcat identity))
         (str/split-lines input)))
 
-(defn transpose [v]
+(defn transpose
   "Transposes a vector.
 
   Example:
   ```
   (transpose [[1 2 3] [4 5 6]])
   => [[1 4] [2 5] [3 6]]"
+  [v]
   (into [] (apply (partial map vector) v)))
