@@ -1,18 +1,14 @@
 (ns aoc.y2019.d02
   (:require
-    [aoc.y2019.intcode :as intcode]
-    [clojure.edn :as edn]))
-
-(defn parse-input [input]
-  (edn/read-string (str \[ input \])))
+    [aoc.y2019.intcode :as intcode]))
 
 (defn part-1 [input]
-  (let [program (parse-input input)
+  (let [program (intcode/parse-input input)
         program (-> program (assoc 1 12) (assoc 2 2))]
     (first (intcode/execute program))))
 
 (defn part-2 [input]
-  (let [program (parse-input input)]
+  (let [program (intcode/parse-input input)]
     (first
       (for [noun (range 100)
             verb (range 100)
