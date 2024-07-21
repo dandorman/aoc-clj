@@ -1,5 +1,7 @@
 #kaocha/v1
-{:tests [{:id :y2020
+{:tests [{:id :y2019
+          :ns-patterns ["^aoc\\.y2019\\..*-test$"]}
+         {:id :y2020
           :ns-patterns ["^aoc\\.y2020\\..*-test$"]}
          {:id :y2021
           :ns-patterns ["^aoc\\.y2021\\..*-test$"]}
