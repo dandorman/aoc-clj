@@ -13,6 +13,24 @@
                       2 {:name :multiply
                          :opcode 2
                          :params 3}
+                      3 {:name :input
+                         :opcode 3
+                         :params 1}
+                      4 {:name :output
+                         :opcode 4
+                         :params 1}
+                      5 {:name :jump-if-true
+                         :opcode 5
+                         :params 2}
+                      6 {:name :jump-if-false
+                         :opcode 6
+                         :params 2}
+                      7 {:name :less-than
+                         :opcode 7
+                         :params 3}
+                      8 {:name :equals
+                         :opcode 8
+                         :params 3}
                       99 {:name :halt
                           :opcode 99
                           :params 0}})
@@ -42,6 +60,35 @@
   [{[{a :value} {b :value} {c :addr}] :args} state]
   (update state :program assoc c (* a b)))
 
+(defmethod process-command* :input
+  [{[{addr :addr}] :args} {:keys [input-fn] :as state}]
+  (update state :program assoc addr (input-fn)))
+
+(defmethod process-command* :output
+  [{[{value :value}] :args} {output-fn :output-fn :as state}]
+  (output-fn value)
+  state)
+
+(defmethod process-command* :jump-if-true
+  [{[{value :value} {addr :value}] :args} state]
+  (cond-> state
+          (not (zero? value))
+          (assoc :ip addr)))
+
+(defmethod process-command* :jump-if-false
+  [{[{value :value} {addr :value}] :args} state]
+  (cond-> state
+          (zero? value)
+          (assoc :ip addr)))
+
+(defmethod process-command* :less-than
+  [{[{a :value} {b :value} {addr :addr}] :args} state]
+  (update state :program assoc addr (if (< a b) 1 0)))
+
+(defmethod process-command* :equals
+  [{[{a :value} {b :value} {addr :addr}] :args} state]
+  (update state :program assoc addr (if (= a b) 1 0)))
+
 (defmethod process-command* :halt
   [_ state]
   state)
@@ -50,13 +97,30 @@
   [command state]
   (throw (ex-info "invalid command" {:command command :state state})))
 
-(defn process-command [{:keys [params] :as command} state]
-  (let [state' (process-command* command state)]
-    (update state' :ip + (inc params))))
+(defn process-command [{:keys [params] :as command} {ip :ip :as state}]
+  (let [{ip' :ip :as state'} (process-command* command state)]
+    (cond-> state' (= ip ip') (update :ip + (inc params)))))
 
-(defn execute [program]
-  (loop [{:keys [program ip] :as state} {:program program :ip 0}]
+(defn execute
+  "Main entrypoint for running Intcode programs. The `program` parameter is a vector of ints.
+
+  Accepts the following options:
+  - `input`: the value to use as input for opcode 3
+  - `input-fn`: invoked every time opcode 3 is called (defaults to `(constantly input)`)
+  - `output-fn`: invoked every time opcode 4 is called (default is a no-op)"
+  [program & {:keys [input input-fn output-fn] :as opts}]
+  (loop [state {:program program
+                :ip 0
+                :input-fn (or input-fn (constantly input))
+                :output-fn (or output-fn (fn [_]))}]
     (let [command (parse-command state)]
       (if (= (:name command) :halt)
-        program
+        state
         (recur (process-command command state))))))
+
+(defn output
+  "A convenience wrapper for `execute` that returns the last value called with opcode 4."
+  [program & {:as opts}]
+  (let [result (atom nil)]
+    (execute program (assoc opts :output-fn (partial reset! result)))
+    @result))
