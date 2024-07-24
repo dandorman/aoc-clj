@@ -68,3 +68,9 @@
       (let [digit (quot n divisor)
             n' (rem n divisor)]
         (recur n' (conj! digits digit) (/ divisor 10))))))
+
+(defn char->long
+  "Convert a char to the equivalent digit. Only works for chars that map to a digit between 0 and 9 inclusive."
+  [c]
+  {:post [(<= 0 % 9)]}
+  (- (long c) 48))

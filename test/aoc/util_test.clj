@@ -24,3 +24,9 @@
                        10 [1 0]
                        100 [1 0 0])
   (is (thrown? java.lang.AssertionError (u/digits -123456))))
+
+(deftest char->long-test
+  (is (= 0 (u/char->long \0)))
+  (is (= 1 (u/char->long \1)))
+  (is (= 9 (u/char->long \9)))
+  (is (thrown? java.lang.AssertionError (u/char->long \a))))
