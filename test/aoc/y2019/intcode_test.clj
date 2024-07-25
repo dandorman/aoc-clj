@@ -46,3 +46,12 @@
                           7 999
                           8 1000
                           9 1001))))
+
+(deftest relative-mode-parameters-test
+  (is (= (intcode/accumulate-output [109 1 204 -1 1001 100 1 100 1008 100 16 101 1006 101 0 99])
+         [109 1 204 -1 1001 100 1 100 1008 100 16 101 1006 101 0 99])))
+
+(deftest large-numbers-test
+  (is (= 16 (count (str (intcode/output [1102 34915192 34915192 7 4 7 99 0])))))
+  (is (= 1125899906842624 (intcode/output [104 1125899906842624 99]))))
+

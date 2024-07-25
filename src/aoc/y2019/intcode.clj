@@ -31,20 +31,24 @@
                       8 {:name :equals
                          :opcode 8
                          :params 3}
+                      9 {:name :adjust-relative-base
+                         :opcode 9
+                         :params 1}
                       99 {:name :halt
                           :opcode 99
                           :params 0}})
 
-(defn get-arg [{:keys [ip program]} param-modes idx]
+(defn get-arg [{:keys [ip program relative-base]} param-modes idx]
   (let [param-mode (nth param-modes idx 0)
-        value (nth program (+ ip (inc idx)))]
+        value (get program (+ ip (inc idx)))]
     (case param-mode
-      0 {:mode :position :value (nth program value) :addr value}
+      0 {:mode :position :value (get program value 0) :addr value}
       1 {:mode :immediate :value value}
+      2 {:mode :relative :value (get program (+ relative-base value) 0) :addr (+ relative-base value)}
       (throw (ex-info "invalid param mode" {:param-mode param-mode})))))
 
 (defn parse-command [{:keys [ip program] :as state}]
-  (let [[ones tens & param-modes] (-> program (nth ip) u/digits reverse)
+  (let [[ones tens & param-modes] (-> program (get ip) u/digits reverse)
         opcode (+ ((fnil * 0) tens 10) ones)
         {:keys [params] :as command} (opcode->command opcode)
         args (mapv (partial get-arg state param-modes) (range params))]
@@ -89,6 +93,10 @@
   [{[{a :value} {b :value} {addr :addr}] :args} state]
   (update state :program assoc addr (if (= a b) 1 0)))
 
+(defmethod process-command* :adjust-relative-base
+  [{[{value :value}] :args} state]
+  (update state :relative-base + value))
+
 (defmethod process-command* :halt
   [_ state]
   state)
@@ -109,18 +117,27 @@
   - `input-fn`: invoked every time opcode 3 is called (defaults to `(constantly input)`)
   - `output-fn`: invoked every time opcode 4 is called (default is a no-op)"
   [program & {:keys [input input-fn output-fn] :as opts}]
-  (loop [state {:program program
-                :ip 0
-                :input-fn (or input-fn (constantly input))
-                :output-fn (or output-fn (fn [_]))}]
-    (let [command (parse-command state)]
-      (if (= (:name command) :halt)
-        state
-        (recur (process-command command state))))))
+  (let [program (persistent! (reduce #(assoc! %1 %2 (nth program %2)) (transient {}) (range (count program))))]
+    (loop [state {:program program
+                  :ip 0
+                  :input-fn (or input-fn (constantly input))
+                  :output-fn (or output-fn (fn [_]))
+                  :relative-base 0}]
+      (let [command (parse-command state)]
+        (if (= (:name command) :halt)
+          state
+          (recur (process-command command state)))))))
 
 (defn output
   "A convenience wrapper for `execute` that returns the last value called with opcode 4."
   [program & {:as opts}]
   (let [result (atom nil)]
     (execute program (assoc opts :output-fn (partial reset! result)))
+    @result))
+
+(defn accumulate-output
+  "A convenience wrapper for `execute` that returns a vector of all the values written via opcode 4."
+  [program & {:as opts}]
+  (let [result (atom [])]
+    (execute program (assoc opts :output-fn (partial swap! result conj)))
     @result))

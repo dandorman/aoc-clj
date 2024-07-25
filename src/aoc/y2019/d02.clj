@@ -8,7 +8,7 @@
     (-> program
         intcode/execute
         :program
-        first)))
+        (get 0))))
 
 (defn part-2 [input]
   (let [program (intcode/parse-input input)]
@@ -16,6 +16,6 @@
       (for [noun (range 100)
             verb (range 100)
             :let [program (-> program (assoc 1 noun) (assoc 2 verb))
-                  result (-> program intcode/execute :program first)]
+                  result (-> program intcode/execute :program (get 0))]
             :when (= result 19690720)]
         (+ (* 100 noun) verb)))))
