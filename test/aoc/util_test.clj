@@ -30,3 +30,10 @@
   (is (= 1 (u/char->long \1)))
   (is (= 9 (u/char->long \9)))
   (is (thrown? java.lang.AssertionError (u/char->long \a))))
+
+(deftest gdc-test
+  (are [a b divisor] (= divisor (u/gcd a b))
+                     48 18 6
+                     18 48 6
+                     17 3 1
+                     2 2 2))

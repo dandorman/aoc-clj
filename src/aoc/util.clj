@@ -74,3 +74,20 @@
   [c]
   {:post [(<= 0 % 9)]}
   (- (long c) 48))
+
+(defn gcd
+  "Returns the greatest common divisor of the two given integers.
+
+  Based on the [Euclidean algorithm](https://en.wikipedia.org/wiki/Greatest_common_divisor#Euclidean_algorithm)."
+  [a b]
+  (let [a (abs a)
+        b (abs b)
+        a' (if (< b a) a b)
+        b' (if (< b a) b a)]
+    (if (= b' 1)
+      b'
+      (let [r (rem a' b')]
+        (if (zero? r)
+          b'
+          (recur b' r))))))
+
