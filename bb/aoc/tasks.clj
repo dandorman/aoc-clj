@@ -2,12 +2,28 @@
   (:require [babashka.fs :as fs]
             [comb.template :as template]))
 
-(defn scaffold [[year day]]
-  (let [[year day] (if (nil? day)
-                     [(.getYear (java.time.LocalDate/now))
-                      (Long/parseLong year)]
-                     [(Long/parseLong year)
-                      (Long/parseLong day)])
+(defn year+day
+  ([]
+   (let [now (java.time.LocalDateTime/now)
+         hour (.getHour now)
+         day (.getDayOfMonth now)
+         day (cond-> day (<= 22 hour) inc)]
+     (year+day (.getYear now) day)))
+  ([day]
+   (let [now (java.time.LocalDate/now)]
+     (year+day (.getYear now) (Long/parseLong day))))
+  ([year day]
+   {:post [(let [[y d] %
+                 current-year (.getYear (java.time.LocalDate/now))]
+             (and (<= 2015 y current-year)
+                  (<= 1 d 31)))]}
+   (let [maybe-str->long #(cond-> % (string? %) Long/parseLong)
+         year (maybe-str->long year)
+         day (maybe-str->long day)]
+     [year day])))
+
+(defn scaffold [args]
+  (let [[year day] (apply year+day args)
         resource-dir (format "resources/%d/%02d" year day)
         src-dir (format "src/aoc/y%d" year)
         test-dir (format "test/aoc/y%d" year)
