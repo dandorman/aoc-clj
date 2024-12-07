@@ -29,7 +29,9 @@
         test-dir (format "test/aoc/y%d" year)
         make-file (fn [path f]
                     (if-not (fs/exists? path)
-                      (f path)
+                      (do
+                        (println "Creating file" path)
+                        (f path))
                       (binding [*out* *err*]
                         (println (format "Skipping file '%s' (already exists)" path)))))
         make-template (fn [output-path template-path]
@@ -39,6 +41,7 @@
                             (spit path (template/eval (slurp template-path) {:year year :day day})))))]
     ; directories
     (doseq [dir [resource-dir src-dir test-dir]]
+      (println "Creating directory" dir)
       (fs/create-dirs dir))
     ; input files
     (doseq [filename ["example" "input"]]
@@ -52,4 +55,5 @@
     ; tests
     (make-template
       (str test-dir fs/file-separator (format "d%02d_test.clj" day))
-      "resources/test.clj.comb")))
+      "resources/test.clj.comb")
+    (println "Done.")))
