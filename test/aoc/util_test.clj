@@ -37,3 +37,28 @@
                      18 48 6
                      17 3 1
                      2 2 2))
+
+(deftest str->grid-test
+  (is (= [[\. \. \. \#]
+          [\. \^ \. \.]
+          [\. \. \# \.]]
+         (u/str->grid "...#\n.^..\n..#.\n")))
+  (is (= {:height 3 :width 4}
+         (meta (u/str->grid "...#\n.^..\n..#.\n")))))
+
+(deftest on-grid?-test
+  (let [grid (u/str->grid "...#\n.^..\n..#.\n")]
+    (are [pos result] (= result (u/on-grid? grid pos))
+         [0 0] true
+         [0 3] true
+         [2 0] true
+         [2 3] true
+
+         [-1 -1] false
+         [-1  2] false
+         [-1  4] false
+         [ 2 -1] false
+         [ 2  4] false
+         [ 3 -1] false
+         [ 3  2] false
+         [ 3  4] false)))

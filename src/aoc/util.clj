@@ -91,3 +91,19 @@
           b'
           (recur b' r))))))
 
+(defn str->grid
+  "Converts a multi-line string into a vector of vectors of chars,
+  where each inner vector is a row corresponding to a line from the
+  string."
+  [s]
+  (let [grid (->> s
+                  str/split-lines
+                  (mapv vec))]
+    (with-meta grid {:height (count grid)
+                     :width (count (first grid))})))
+
+(defn on-grid? [grid [row col]]
+  (let [height (or (-> grid meta :height) (count grid))
+        width (or (-> grid meta :width) (count (first grid)))]
+    (and (< -1 row height)
+         (< -1 col width))))
