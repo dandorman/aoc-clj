@@ -103,7 +103,40 @@
                      :width (count (first grid))})))
 
 (defn on-grid? [grid [row col]]
+  "Whether the given position is on the grid."
   (let [height (or (-> grid meta :height) (count grid))
         width (or (-> grid meta :width) (count (first grid)))]
     (and (< -1 row height)
          (< -1 col width))))
+
+(defn map-grid
+  "Returns a new grid of the same dimensions of the given grid. Each
+  element in the new grid is the result of calling `f` on the
+  corresponding element of the grid. `f` takes two parameters: the
+  element from the source grid, and the position of that element in the
+  grid (`[row col]`)."
+  [f grid]
+  (with-meta
+    (reduce (fn [grid' row-idx]
+              (conj
+                grid'
+                (reduce (fn [row col-idx]
+                          (let [pos [row-idx col-idx]]
+                            (conj row (f (get-in grid pos) pos))))
+                        []
+                        (range (count (nth grid row-idx))))))
+            []
+            (range (count grid)))
+    (meta grid)))
+
+(defn grid-height
+  "Returns the height (number of rows) of the grid. Uses the metadata
+  from `str->grid` when available."
+  [grid]
+  (or (-> grid meta :height) (count grid)))
+
+(defn grid-width
+  "Returns the width (number of columns) of the grid. Uses the metadata
+  from `str->grid` when available."
+  [grid]
+  (or (-> grid meta :width) (count (first grid))))

@@ -62,3 +62,35 @@
          [ 3 -1] false
          [ 3  2] false
          [ 3  4] false)))
+
+(deftest map-grid-test
+  (is (= [[1 2 1]
+          [2 1 2]
+          [1 2 1]]
+         (u/map-grid (fn [n _]
+                       (inc n))
+                     [[0 1 0]
+                      [1 0 1]
+                      [0 1 0]])))
+  (is (= [["00" "01" "02"]
+          ["10" "11" "12"]
+          ["20" "21" "22"]]
+         (u/map-grid (fn [_ [r c]]
+                       (str r c))
+                     [[0 1 0]
+                      [1 0 1]
+                      [0 1 0]])))
+  (is (= {:height 2 :width 3}
+         (meta (u/map-grid (fn [_ _]) (u/str->grid "...\n...\n"))))))
+
+(deftest grid-height-test
+  (testing "when grid has metadata"
+    (is (= 2 (-> "...\n...\n" u/str->grid u/grid-height))))
+  (testing "when grid has no metadata"
+    (is (= 2 (u/grid-height [[\. \. \.] [\. \. \.]])))))
+
+(deftest grid-width-test
+  (testing "when grid has metadata"
+    (is (= 3 (-> "...\n...\n" u/str->grid u/grid-width))))
+  (testing "when grid has no metadata"
+    (is (= 3 (u/grid-width [[\. \. \.] [\. \. \.]])))))
