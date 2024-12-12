@@ -47,6 +47,6 @@
 
 (def count-stones-memo (memoize count-stones))
 
-(defn part-2 [input target-depth]
+(defn part-2 [input]
   (let [stones (parse-input input)]
-    (transduce (map (partial count-stones-memo target-depth 0)) + 0 stones)))
+    (transduce (map (partial count-stones-memo 75 0)) + 0 stones)))
