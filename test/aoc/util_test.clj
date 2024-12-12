@@ -94,3 +94,11 @@
     (is (= 3 (-> "...\n...\n" u/str->grid u/grid-width))))
   (testing "when grid has no metadata"
     (is (= 3 (u/grid-width [[\. \. \.] [\. \. \.]])))))
+
+(deftest index-of-test
+  (is (= 3 (u/index-of odd? [0 0 0 1 0 0])))
+  (is (= 3 (u/index-of odd? 1 [1 0 0 1 0 0]))))
+
+(deftest last-index-of-test
+  (is (= 3 (u/last-index-of odd? [0 0 0 1 0 0])))
+  (is (= 3 (u/last-index-of odd? 4 [1 0 0 1 0 1]))))

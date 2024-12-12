@@ -140,3 +140,19 @@
   from `str->grid` when available."
   [grid]
   (or (-> grid meta :width) (count (first grid))))
+
+(defn index-of
+  ([pred seq]
+   (index-of pred 0 seq))
+  ([pred n seq]
+   (->> (range n (count seq))
+        (filter #(pred (nth seq %)))
+        first)))
+
+(defn last-index-of
+  ([pred seq]
+   (last-index-of pred (dec (count seq)) seq))
+  ([pred n seq]
+   (->> (range n 0 -1)
+        (filter #(pred (nth seq %)))
+        first)))
