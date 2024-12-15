@@ -95,6 +95,20 @@
   (testing "when grid has no metadata"
     (is (= 3 (u/grid-width [[\. \. \.] [\. \. \.]])))))
 
+(deftest pos-of-test
+  (testing "arity 1"
+    (are [grid pos] (= pos (u/pos-of #(= % \@) grid))
+                    (u/str->grid "....\n..@.\n....\n") [1 2]
+                    (u/str->grid "....\n....\n....\n") nil))
+  (testing "arity 2"
+    (are [grid pos] (= pos (u/pos-of (fn [e [r c]]
+                                       (and (= e \@)
+                                            (< 0 r)
+                                            (< c 2)))
+                                     grid))
+                    (u/str->grid "..@.\n..@.\n.@..\n") [2 1]
+                    (u/str->grid "..@.\n..@.\n....\n") nil)))
+
 (deftest index-of-test
   (is (= 3 (u/index-of odd? [0 0 0 1 0 0])))
   (is (= 3 (u/index-of odd? 1 [1 0 0 1 0 0]))))

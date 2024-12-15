@@ -1,7 +1,8 @@
 (ns aoc.util
   (:require [net.cgrand.xforms :as x]
             [clojure.string :as str]
-            [clojure.java.io :as io]))
+            [clojure.java.io :as io]
+            [dom-top.core :refer [loopr]]))
 
 (defn input
   ([year day]
@@ -91,6 +92,8 @@
           b'
           (recur b' r))))))
 
+;; grid
+
 (defn str->grid
   "Converts a multi-line string into a vector of vectors of chars,
   where each inner vector is a row corresponding to a line from the
@@ -140,6 +143,45 @@
   from `str->grid` when available."
   [grid]
   (or (-> grid meta :width) (count (first grid))))
+
+(defn pos-of
+  "Returns the `[row col]` position of the first element in the grid
+  that returns true for the given predicate function. Returns nil if
+  there's no matching element.
+
+  `pred` can be a function of one or two parameters.
+  - The single-argument-version receives the element.
+  - The two-argument-version receives the element and the `[row col]`
+    of the element."
+  [pred grid]
+  (let [arity (atom nil)
+        pred' (fn [el pos]
+                (case @arity
+                  2 (pred el pos)
+                  1 (pred el)
+                  (try
+                    (let [result (pred el pos)]
+                      (reset! arity 2)
+                      result)
+                    (catch clojure.lang.ArityException _
+                      (let [result (pred el)]
+                        (reset! arity 1)
+                        result)))))]
+    (loopr [_ nil]
+           [row (range (grid-height grid))
+            col (range (grid-width grid))]
+           (let [pos [row col]]
+             (if (pred' (get-in grid pos) pos)
+               pos
+               (recur nil))))))
+
+(defn print-grid [grid]
+  (doseq [row (range (grid-height grid))]
+    (doseq [col (range (grid-width grid))]
+      (print (get-in grid [row col])))
+    (println)))
+
+;; /grid
 
 (defn index-of
   ([pred seq]
