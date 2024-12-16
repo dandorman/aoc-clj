@@ -181,6 +181,10 @@
       (print (get-in grid [row col])))
     (println)))
 
+(defn manhattan-distance [[a-row a-col] [b-row b-col]]
+  (+ (abs (- b-row a-row))
+     (abs (- b-col a-col))))
+
 ;; /grid
 
 (defn index-of
