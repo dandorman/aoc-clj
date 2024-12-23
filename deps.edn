@@ -12,7 +12,8 @@
  :aliases
  {:dev
   {:extra-deps {hashp/hashp {:mvn/version "0.2.1"}
-                com.clojure-goes-fast/clj-async-profiler {:mvn/version "1.0.3"}}}
+                com.clojure-goes-fast/clj-async-profiler {:mvn/version "1.0.3"}
+                dorothy/dorothy {:mvn/version "0.0.7"}}}
   :clerk
   {:extra-deps {io.github.nextjournal/clerk {:mvn/version "0.2.214"}}}
   :test

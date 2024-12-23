@@ -14,6 +14,7 @@
         devShells.default = mkShell {
           buildInputs = [
             clojure
+            graphviz
             jdk
           ];
         };
