@@ -83,8 +83,9 @@
   (->> digits
        vec
        rseq
-       (map (fn [exp digit] (* digit (long (math/pow 10 exp)))) (range))
-       (reduce +)))
+       (transduce (map-indexed (fn [idx digit]
+                                 (* digit (long (math/pow 10 idx)))))
+                  +)))
 
 (defn gcd
   "Returns the greatest common divisor of the two given integers.
