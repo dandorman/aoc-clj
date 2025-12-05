@@ -63,6 +63,27 @@
          [ 3  2] false
          [ 3  4] false)))
 
+(deftest grid-seq-test
+  (let [grid (u/str->grid "ab\ncd\n")]
+    (is (= [[\a [0 0]]
+            [\b [0 1]]
+            [\c [1 0]]
+            [\d [1 1]]]
+           (u/grid-seq grid)))))
+
+(deftest grid-neighbors-test
+  (let [grid (u/str->grid "abc\ndef\nghi\n")]
+    (are [pos neighbors] (= neighbors (u/grid-neighbors grid pos))
+      [0 0] [\b \d \e]
+      [0 1] [\a \c \d \e \f]
+      [0 2] [\b \e \f]
+      [1 0] [\a \b \e \g \h]
+      [1 1] [\a \b \c \d \f \g \h \i]
+      [1 2] [\b \c \e \h \i]
+      [2 0] [\d \e \h]
+      [2 1] [\d \e \f \g \i]
+      [2 2] [\e \f \h])))
+
 (deftest map-grid-test
   (is (= [[1 2 1]
           [2 1 2]

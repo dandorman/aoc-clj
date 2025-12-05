@@ -105,12 +105,33 @@
     (with-meta grid {:height (count grid)
                      :width (count (first grid))})))
 
-(defn on-grid? [grid [row col]]
+(defn on-grid?
   "Whether the given position is on the grid."
+  [grid [row col]]
   (let [height (or (-> grid meta :height) (count grid))
         width (or (-> grid meta :width) (count (first grid)))]
     (and (< -1 row height)
          (< -1 col width))))
+
+(defn grid-seq
+  "Returns a lazy seq of tuples of the form [value [row col]]."
+  [grid]
+  (for [row (range 0 (-> grid meta :height))
+        col (range 0 (-> grid meta :width))
+        :let [pos [row col]
+              value (get-in grid pos)]]
+    [value pos]))
+
+(defn grid-neighbors
+  "Returns all the neighbors (orthogonal and diagonal) of a grid coordinate.
+  May not always be eight for neighbors on the edges or in corners."
+  [grid [row col]]
+  (for [r (range (dec row) (+ row 2))
+        c (range (dec col) (+ col 2))
+        :let [value (get-in grid [r c])]
+        :when (and (not (and (= r row) (= c col)))
+                   value)]
+    value))
 
 (defn map-grid
   "Returns a new grid of the same dimensions of the given grid. Each
