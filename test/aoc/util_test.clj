@@ -31,6 +31,14 @@
   (is (= 9 (u/char->long \9)))
   (is (thrown? java.lang.AssertionError (u/char->long \a))))
 
+(deftest digits->long-test
+  (are [in out] (= out (u/digits->long in))
+                [1 2 3] 123
+                [3 2 1] 321
+                [0 1 2] 12
+                [1 0 0 3] 1003
+                '(3 1 4 1 5 9) 314159))
+
 (deftest gdc-test
   (are [a b divisor] (= divisor (u/gcd a b))
                      48 18 6

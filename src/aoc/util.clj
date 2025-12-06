@@ -1,5 +1,6 @@
 (ns aoc.util
   (:require [net.cgrand.xforms :as x]
+            [clojure.math :as math]
             [clojure.string :as str]
             [clojure.java.io :as io]
             [dom-top.core :refer [loopr]]))
@@ -75,6 +76,15 @@
   [c]
   {:post [(<= 0 % 9)]}
   (- (long c) 48))
+
+(defn digits->long
+  "Covert a sequence of digits (longs) into a single long."
+  [digits]
+  (->> digits
+       vec
+       rseq
+       (map (fn [exp digit] (* digit (long (math/pow 10 exp)))) (range))
+       (reduce +)))
 
 (defn gcd
   "Returns the greatest common divisor of the two given integers.
