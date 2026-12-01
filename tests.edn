@@ -12,4 +12,6 @@
          {:id :y2024
           :ns-patterns ["^aoc\\.y2024\\..*-test$"]}
          {:id :y2025
-          :ns-patterns ["^aoc\\.y2025\\..*-test$"]}]}
+          :ns-patterns ["^aoc\\.y2025\\..*-test$"]}
+         {:id :y2026
+          :ns-patterns ["^aoc\\.y2026\\..*-test$"]}]}
