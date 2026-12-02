@@ -2,6 +2,7 @@
         compojure/compojure {:mvn/version "1.6.2"}
         dom-top/dom-top {:mvn/version "1.0.8"}
         hiccup/hiccup {:mvn/version "1.0.5"}
+        io.github.tonsky/clojure-plus {:mvn/version "1.8.1"}
         net.cgrand/xforms {:mvn/version "0.19.4"}
         org.clojure/core.async {:mvn/version "1.6.681"}
         org.clojure/core.match {:mvn/version "1.0.0"}
