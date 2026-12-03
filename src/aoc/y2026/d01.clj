@@ -1,5 +1,6 @@
 (ns aoc.y2026.d01
-  (:require [clojure.string :as str]))
+  (:require [clojure.string :as str]
+            [net.cgrand.xforms :as x]))
 
 (defn parse-input [input]
   (->> input
@@ -10,14 +11,14 @@
   (fn [input]
     (->> input
          parse-input
-         frequencies
-         (reduce-kv (fn [m v k]
-                      (update m k (fnil conj []) v))
-                    (sorted-map-by sort-fn))
+         (into {} (x/by-key identity x/count))
+         (into (sorted-map-by sort-fn) (x/by-key second first (x/into [])))
          vals
-         (mapcat identity)
-         (take 3)
-         (reduce *))))
+         (transduce
+           (comp
+             (mapcat identity)
+             (take 3))
+           *))))
 
 (def part-1 (builder >))
 
