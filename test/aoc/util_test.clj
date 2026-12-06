@@ -124,6 +124,24 @@
   (testing "when grid has no metadata"
     (is (= 3 (u/grid-width [[\. \. \.] [\. \. \.]])))))
 
+(deftest rotate-grid-test
+  (let [grid [[:a :b :c]
+              [:d :e :f]
+              [:g :h :i]]]
+    (is (= [[:g :d :a]
+            [:h :e :b]
+            [:i :f :c]]
+           (u/rotate-grid grid)))
+    (is (= grid (->> grid (iterate u/rotate-grid) (take 4) first)))))
+
+(deftest flip-grid-test
+  (is (= [[:c :b :a]
+          [:f :e :d]
+          [:i :h :g]]
+         (u/flip-grid [[:a :b :c]
+                       [:d :e :f]
+                       [:g :h :i]]))))
+
 (deftest pos-of-test
   (testing "arity 1"
     (are [grid pos] (= pos (u/pos-of #(= % \@) grid))

@@ -207,6 +207,23 @@
                pos
                (recur nil))))))
 
+(defn rotate-grid
+  "Rotates a square grid a quarter-turn clockwise."
+  [grid]
+  {:pre [(= (grid-height grid) (grid-width grid))]}
+  (with-meta
+    (mapv (fn [col]
+            (mapv (fn [row]
+                    (get-in grid [row col]))
+                  (range (dec (count grid)) -1 -1)))
+          (range (count grid)))
+    (meta grid)))
+
+(defn flip-grid
+  "Flips a grid horizontally."
+  [grid]
+  (mapv (comp vec reverse) grid))
+
 (defn print-grid [grid]
   (doseq [row (range (grid-height grid))]
     (doseq [col (range (grid-width grid))]
